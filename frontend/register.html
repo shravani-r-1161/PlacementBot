@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f4f4f4;
+        }
+
+        .container{
+            background:white;
+            padding:40px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            width:350px;
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        #msg{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <input id="username" placeholder="Username"><br>
+    <input id="email" placeholder="Email"><br>
+    <input id="password" type="password" placeholder="Password"><br>
+
+    <button onclick="register()">Register</button><br><br>
+
+    <a href="login.html">Already have account? Login</a>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+async function register(){
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const msg = document.getElementById("msg");
+
+    // ⭐ validation
+    if(!username || !email || !password){
+        msg.innerText = "Please fill all fields";
+        return;
+    }
+
+    try{
+        const res = await fetch("http://localhost:5000/api/register",{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify({username,email,password})
+        });
+
+        const data = await res.json();
+        msg.innerText = data.message;
+
+        // ⭐ redirect if success
+        if(data.success){
+            setTimeout(()=>{
+                window.location.href="login.html";
+            },1000);
+        }
+    }
+    catch{
+        msg.innerText="Server not running!";
+    }
+}
+</script>
+
+</body>
+</html>

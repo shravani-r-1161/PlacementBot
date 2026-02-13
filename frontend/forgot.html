@@ -1,0 +1,35 @@
+<h2>Forgot Password</h2>
+
+<input id="email" placeholder="Enter email"><br><br>
+<button onclick="sendOTP()">Send OTP</button><br><br>
+
+<input id="otp" placeholder="Enter OTP"><br><br>
+<input id="newpass" placeholder="New password"><br><br>
+
+<button onclick="resetPass()">Reset Password</button>
+
+<script>
+function sendOTP(){
+ fetch("http://localhost:5000/api/send-otp",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({email:email.value})
+ })
+ .then(r=>r.json())
+ .then(d=>alert(d.message));
+}
+
+function resetPass(){
+ fetch("http://localhost:5000/api/reset-password",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+    email:email.value,
+    otp:otp.value,
+    newPassword:newpass.value
+  })
+ })
+ .then(r=>r.json())
+ .then(d=>alert(d.message));
+}
+</script>

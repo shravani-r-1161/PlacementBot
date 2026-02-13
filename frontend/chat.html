@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #5440af;
+      color: #fff;
+      padding: 20px;
+    }
+    #chatBox {
+      height: 300px;
+      overflow: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background: #fff;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="file"] {
+      width: 70%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px;
+      margin-left: 5px;
+    }
+    #suggestions {
+      margin-top: 20px;
+      border: 1px dashed #fff;
+      padding: 10px;
+      min-height: 50px;
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<h2 id="welcome">Welcome to Chat!</h2>
+
+<div id="chatBox"></div>
+
+<input type="text" id="inputBox" placeholder="Type message">
+<button id="sendBtn">Send</button>
+<button id="voiceBtn">🎤 Voice</button>
+<button id="saveBtn">💾 Save Chat</button>
+
+<br><br>
+
+<input type="file" id="fileUpload">
+
+<br><br>
+
+<div id="suggestions">Suggestions will appear here...</div>
+
+<script src="script.js"></script>
+</body>
+</html>
